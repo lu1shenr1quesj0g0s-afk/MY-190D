@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060b16">
+
+    <title>MY 190D | Mercedes-Benz</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body class="theme-night">
+
+    <!-- ===== ABERTURA (IMAGEM COM FADE IN/OUT) ===== -->
+    <section id="intro">
+        <img src="mercedes-logo.png" alt="Mercedes-Benz" class="mercedes-logo">
+    </section>
+
+    <!-- ===== TRANSIÇÃO ===== -->
+    <section id="brand-screen">
+        <h1>MY <span>190D</span></h1>
+        <div class="brand-line"></div>
+        <p>THE MERCEDES EXPERIENCE</p>
+    </section>
+
+    <!-- ===== ECRÃ PRINCIPAL ===== -->
+    <main id="dashboard">
+
+        <!-- TOPBAR PERSISTENTE -->
+        <header class="topbar">
+            <div class="brand-small">MY <span>190D</span></div>
+
+            <div class="topbar-center">
+                <span class="status-dot"></span>
+                <span>W201 · 06-48-RL</span>
+            </div>
+
+            <div class="topbar-right">
+                <button class="theme-btn" id="theme-toggle" title="Alternar tema">AUTO</button>
+                <div class="topbar-clock">
+                    <span class="clock" id="clock">09:41</span>
+                    <span class="clock-sub" id="date">—</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- PÁGINAS -->
+        <div class="pages">
+
+            <!-- PÁGINA INÍCIO -->
+            <section class="page page-home show" data-page="home">
+
+                <div class="hero-card">
+                    <div class="hero-top">
+                        <div class="hero-title">
+                            <p class="eyebrow">MERCEDES-BENZ W201</p>
+                            <h2>190D <span>2.0</span></h2>
+                            <p class="sub">1993 · CLASSIC COLLECTION</p>
+                        </div>
+                    </div>
+
+                    <div id="car-container">
+                        <div id="loading">A carregar...</div>
+                    </div>
+
+                    <div class="view-bar">
+                        <button class="view-btn" data-view="front">Frente</button>
+                        <button class="view-btn" data-view="side">Lado</button>
+                        <button class="view-btn" data-view="rear">Traseira</button>
+                        <button class="view-btn" data-view="auto">Rodar</button>
+                    </div>
+                </div>
+
+                <aside class="home-side">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <strong class="big-value">72 cv</strong>
+                            <span class="label">Potência</span>
+                        </div>
+                        <div class="info-card">
+                            <strong class="big-value">130 Nm</strong>
+                            <span class="label">Binário</span>
+                        </div>
+                        <div class="info-card">
+                            <strong class="big-value">2.0 DIESEL</strong>
+                            <span class="label">OM601</span>
+                        </div>
+                        <div class="info-card">
+                            <strong class="big-value">Manual 4 vel.</strong>
+                            <span class="label">Caixa</span>
+                        </div>
+                    </div>
+                </aside>
+
+            </section>
+
+            <!-- PÁGINA MOTOR -->
+            <section class="page page-motor" data-page="motor">
+
+                <div class="page-header">
+                    <p class="eyebrow">FICHA TÉCNICA</p>
+                    <h2>Motor <span>OM601</span></h2>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card card-stat">
+                        <span class="label">Cilindrada</span>
+                        <strong>1 997 cm³</strong>
+                        <small>4 cilindros em linha</small>
+                    </div>
+                    <div class="card card-stat">
+                        <span class="label">Potência</span>
+                        <strong>72 cv</strong>
+                        <small>4 600 rpm</small>
+                    </div>
+                    <div class="card card-stat">
+                        <span class="label">Binário</span>
+                        <strong>130 Nm</strong>
+                        <small>2 800 rpm</small>
+                    </div>
+                    <div class="card card-stat">
+                        <span class="label">Alimentação</span>
+                        <strong>Injeção indireta</strong>
+                        <small>Bomba mecânica</small>
+                    </div>
+                    <div class="card card-stat">
+                        <span class="label">Transmissão</span>
+                        <strong>Manual 4 vel.</strong>
+                        <small>Tração traseira</small>
+                    </div>
+                    <div class="card card-stat">
+                        <span class="label">Consumo</span>
+                        <strong>6,5 L/100</strong>
+                        <small>Combinado</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PÁGINA GARAGEM -->
+            <section class="page page-garagem" data-page="garagem">
+
+                <div class="page-header garage-header">
+                    <div>
+                        <p class="eyebrow">REGISTO DO VEÍCULO</p>
+                        <h2>Garagem <span>06-48-RL</span></h2>
+                    </div>
+
+                    <div class="garage-summary">
+                        <div class="summary-item">
+                            <span class="label">Despesas 2026</span>
+                            <strong id="total-expenses">— €</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Inspeções</span>
+                            <strong id="inspection-status">0 de 2 válidas</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="garage-grid">
+
+                    <!-- Inspeção 2026 -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Inspeção 2026</span>
+                            <span class="badge" id="badge-insp-2026">Pendente</span>
+                        </div>
+                        <strong id="insp-2026-text">—</strong>
+                        <small>Centro de inspeção · IMT</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="insp" data-year="2026">Alternar</button>
+                        </div>
+                    </div>
+
+                    <!-- Inspeção 2027 -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Inspeção 2027</span>
+                            <span class="badge" id="badge-insp-2027">Pendente</span>
+                        </div>
+                        <strong id="insp-2027-text">—</strong>
+                        <small>Renovação anual</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="insp" data-year="2027">Alternar</button>
+                        </div>
+                    </div>
+
+                    <!-- Seguro -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Seguro</span>
+                            <span class="badge" id="badge-insurance">Pago</span>
+                        </div>
+                        <strong id="insurance-value">— €</strong>
+                        <small>Apólice anual · 2026</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="edit" data-key="insurance">Valor</button>
+                            <button class="action-btn" data-action="insurance">Alternar</button>
+                        </div>
+                    </div>
+
+                    <!-- Óleo -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Óleo do motor</span>
+                            <span class="badge" id="badge-oil">Trocado</span>
+                        </div>
+                        <strong id="oil-km">400 000 km</strong>
+                        <small id="oil-next">Próxima aos 410 000 km</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="edit" data-key="oil">Km</button>
+                            <button class="action-btn" data-action="oil">Alternar</button>
+                        </div>
+                    </div>
+
+                    <!-- Quilometragem -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Quilometragem</span>
+                            <span class="badge ok">Atual</span>
+                        </div>
+                        <strong id="mileage-value">400 000 km</strong>
+                        <small>Registo atual</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="edit" data-key="mileage">Editar km</button>
+                        </div>
+                    </div>
+
+                    <!-- Despesas -->
+                    <div class="garage-card">
+                        <div class="garage-card-top">
+                            <span class="label">Despesas 2026</span>
+                            <span class="badge ok">Total</span>
+                        </div>
+                        <strong id="expenses-value">— €</strong>
+                        <small>Ano corrente acumulado</small>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="edit" data-key="expenses">Editar valor</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="garage-log">
+                    <div class="garage-log-header">
+                        <span class="label">Últimos registos</span>
+                        <div class="log-actions">
+                            <button class="mini-btn" id="export-btn">Exportar</button>
+                            <button class="mini-btn" id="import-btn">Importar</button>
+                            <button class="mini-btn danger" id="reset-btn">Limpar</button>
+                            <input type="file" id="import-file" accept=".json" hidden>
+                        </div>
+                    </div>
+                    <ul id="history-list">
+                        <li>Inspeção 2026 válida</li>
+                        <li>Seguro anual pago</li>
+                        <li>Óleo do motor trocado aos 400 000 km</li>
+                    </ul>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- BARRA INFERIOR -->
+        <nav class="dock">
+            <button class="dock-btn show" data-target="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                <span>Início</span>
+            </button>
+            <button class="dock-btn" data-target="motor">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M5 12h2l2-4h4l2 4h2v4h-2l-2 3h-4l-2-3H5z"/>
+                    <path d="M17 13h2M18 9v2" stroke-linecap="round"/>
+                </svg>
+                <span>Motor</span>
+            </button>
+            <button class="dock-btn" data-target="garagem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M3 20V9l9-5 9 5v11"/>
+                    <path d="M9 20v-6h6v6"/>
+                </svg>
+                <span>Garagem</span>
+            </button>
+        </nav>
+
+    </main>
+
+    <!-- ===== MODAL TECLADO TÁTIL ===== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <p class="label" id="modal-title">Editar</p>
+            <div class="modal-display" id="modal-display">0</div>
+            <div class="keypad">
+                <button class="key" data-key="1">1</button>
+                <button class="key" data-key="2">2</button>
+                <button class="key" data-key="3">3</button>
+                <button class="key" data-key="4">4</button>
+                <button class="key" data-key="5">5</button>
+                <button class="key" data-key="6">6</button>
+                <button class="key" data-key="7">7</button>
+                <button class="key" data-key="8">8</button>
+                <button class="key" data-key="9">9</button>
+                <button class="key" data-key="," id="key-comma">,</button>
+                <button class="key" data-key="0">0</button>
+                <button class="key" data-key="back">⌫</button>
+                <button class="key wide" data-key="clear">C</button>
+                <button class="key confirm" data-key="ok">Confirmar</button>
+                <button class="key cancel" data-key="cancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

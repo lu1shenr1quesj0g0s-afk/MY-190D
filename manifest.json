@@ -1,0 +1,33 @@
+{
+    "name": "MY 190D",
+    "short_name": "MY 190D",
+    "description": "Mercedes-Benz 190D 2.0 · W201",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "fullscreen",
+    "display_override": ["fullscreen", "standalone", "minimal-ui"],
+    "orientation": "any",
+    "background_color": "#060b16",
+    "theme_color": "#060b16",
+    "lang": "pt-PT",
+    "icons": [
+        {
+            "src": "mercedes-logo.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "mercedes-logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "mercedes-logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
